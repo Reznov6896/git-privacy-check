@@ -1,0 +1,38 @@
+# Copy to ~/.config/git-privacy-check/config.toml and keep it out of any repository.
+# Every key is optional. Paths can start with ~.
+
+# Never let these out. Case and accents don't count, and they match inside longer words too.
+# A space also matches a dash, an underscore or a dot: elm-street.
+words = ["my-nas", "Jane Doe", "Elm Street"]
+
+# Same, but only as a whole word. For short names: "eva" here matches "eva2" but not "evaluate".
+whole_words = ["eva"]
+
+# The same kind of list in a text file, one per line, # for comments.
+# words_files = ["~/.private-words"]
+
+# .env, YAML, JSON or compose files. The values of the keys that look like a secret
+# (pass, token, secret, key...) and passwords inside URLs are searched everywhere.
+# env_files = ["~/docker/.env", "~/homeassistant/secrets.yaml"]
+
+# Values of those files that are not secret, by name or by value: AUTH_METHOD, or a password that is just "postgres-user".
+# not_secret = ["AUTH_METHOD"]
+
+# Files where each line is a password.
+# password_files = ["~/.backup-password"]
+
+# Public on purpose, removed from the text before the search. Regular expressions.
+# Doesn't apply to secret values.
+allow = ["jane-doe-dev"]
+
+# The only author and committer allowed. Without it, any noreply address passes.
+# identity = ["jane-doe-dev <12345+jane-doe-dev@users.noreply.github.com>"]
+
+# Checks to turn off: word, secret, private-ip, mac, email, home-path, identity, pattern
+# disable = ["mac"]
+
+# Your own rules. The example has to match, or the check refuses to run.
+[[patterns]]
+name = "internal ticket"
+regex = 'HOME-\d+'
+example = "HOME-42"
